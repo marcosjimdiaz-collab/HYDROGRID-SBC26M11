@@ -1,0 +1,47 @@
+menu "HYDROGRID"
+config HYDRO_ISNS_ZERO
+    int "ISNS20 zero-current ADC code"
+    range 1 4094
+    default 2041
+    help
+        Con la bomba apagada, redondear la media estable de adc_I.
+
+config HYDRO_PUMP_ON_MA
+    int "Bomba - umbral de encendido (mA)"
+    range 10 2000
+    default 100
+    help
+        Exige dos lecturas seguidas. Situar entre el ruido en reposo y el
+        consumo minimo estable de la bomba. Usar magnitudes positivas.
+
+config HYDRO_PUMP_OFF_MA
+    int "Bomba - umbral de apagado (mA)"
+    range 0 1999
+    default 60
+    help
+        Debe ser menor que el umbral de encendido.
+
+config HYDRO_PUMP_LIMIT_MA
+    int "Bomba - bloqueo simulado por corriente (mA)"
+    range 11 5000
+    default 400
+    help
+        Mayor que el umbral de encendido. Solo bloquea la simulacion.
+
+config HYDRO_SOC_START
+    int "Bateria virtual - porcentaje al arrancar"
+    range 0 89
+    default 20
+
+config HYDRO_STEP_SECONDS
+    int "Bateria virtual - segundos por punto porcentual"
+    range 1 120
+    default 1
+
+config HYDRO_TEMP_STOP
+    int "Sonda - bloqueo por temperatura (C)"
+    range 1 80
+    default 25
+    help
+        Se reanuda al enfriarse tres grados por debajo de este valor.
+endmenu
